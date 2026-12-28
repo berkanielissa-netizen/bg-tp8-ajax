@@ -1,0 +1,136 @@
+/* Exo 6 : feuille de style de "Gestion Persons"*/
+
+/* Sélecteur d'élément (TagName) : s'applique à tout le body (voir slide 24, cours CSS) */
+body {
+    font-family: Calibri, Arial, sans-serif;   /* police (voir slide 41, cours CSS) */
+    font-size: 14px;                           /* taille du texte (voir slide 43, cours CSS) */
+    margin: 20px;                              /* marge extérieure (voir slide 54, cours CSS) */
+}
+
+/* Un élément avec l'attribut hidden doit rester caché même si une règle CSS
+   définit display (voir slides 59 à 63, cours CSS) */
+[hidden] {
+    display: none !important;
+}
+
+/* Sélecteur par id (#) : le conteneur général (voir slides 25 et 26, cours CSS) */
+#container {
+    border: 1px solid #dddddd;                 /* bordure (voir slide 48, cours CSS) */
+}
+
+/* display: flex : met les champs côte à côte sur une ligne (voir slides 94 à 96, cours CSS) */
+#form_container,
+#form_edit_container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;                             /* marge intérieure (voir slide 53, cours CSS) */
+}
+
+.form_group {
+    display: flex;
+    align-items: center;
+    flex: 1;                                   
+    gap: 4px;
+}
+
+/* Sélecteurs par classe (.) : voir slides 27 et 28, cours CSS */
+.form_label {
+    font-weight: bold;                         /* texte en gras (voir slide 39, cours CSS) */
+}
+
+.form_field {
+    width: 100%;                               /* largeur (voir slides 56 et 57, cours CSS) */
+    height: 24px;                              
+    border: 1px solid #999999;
+}
+
+.btn-add {
+    background-color: #00b300;                 /* couleur de fond (voir slide 34, cours CSS) */
+    color: white;                              /* couleur du texte (voir slide 33, cours CSS) */
+    height: 32px;
+    cursor: pointer;                         
+    border: 0px;
+    font-weight: bold;
+}
+
+.btn-actualiser {
+    background-color: black;
+    height: 32px;
+    cursor: pointer;
+    border: 0px;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-del {
+    background-color: red;
+    color: white;
+    height: 32px;
+    cursor: pointer;
+    border: 0px;
+    font-weight: bold;
+}
+
+.btn-console {
+    background-color: #b8860b;
+    color: white;
+    height: 32px;
+    cursor: pointer;
+    border: 0px;
+    font-weight: bold;
+}
+
+/* Le tableau prend toute la largeur ; border-collapse fusionne les bordures des cellules (voir slide 49, cours CSS) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+}
+
+th {
+    background-color: #0080bb;
+    color: white;
+    height: 36px;
+    border: none;
+}
+
+td {
+    height: 36px;
+    padding: 0 10px;
+    border: none;
+    border-bottom: 1px solid #dddddd;
+}
+
+.col_number {
+    text-align: center;                        /* alignement du texte (voir slide 44, cours CSS) */
+    width: 6%;
+}
+
+.col_text {
+    text-align: left;
+}
+
+.col_chkbox {
+    text-align: center;
+    width: 5%;
+}
+
+.col_edit {
+    text-align: center;
+    width: 10%;
+}
+
+#resume {
+    display: flex;
+    justify-content: space-between;
+    background-color: #eeeeee;
+    padding: 0 10px;
+}
+
+#container_btn {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 10px;
+}

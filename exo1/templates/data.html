@@ -1,0 +1,31 @@
+<!-- Page qui affiche les données de PERSONS, construite côté serveur (voir slide 12 du cours) -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Données</title>
+</head>
+<body>
+    <h1>Contenu de Persons (Exo 1)</h1>
+
+    <table border="1">
+        <!-- Ligne d'en-têtes -->
+        <tr>
+            <th>No</th>
+            <th>Nom</th>
+            <th>Prenom</th>
+            <th>Points</th>
+        </tr>
+
+        <!-- Boucle Jinja : une ligne <tr> par personne -->
+        {% for person in persons %}
+        <tr>
+            <td>{{ person.id }}</td>
+            <td>{{ person.nom }}</td>
+            <td>{{ person.prenom }}</td>
+            <td>{{ person.points }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!-- Page unique de l'Exo 2 : Single Page App (voir slide 32 du cours) -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Exo 2</title>
+</head>
+<body>
+    <h1>Bienvenue sur Single Page App (Exo 2)</h1>
+
+    <!-- Simple bouton (pas de formulaire) : au clic, un événement JavaScript
+         exécute getData() définie dans script.js (voir slides 45 et 71 du cours) -->
+    <button onclick="getData()">Obtenir les données</button>
+
+    <!-- Liaison avec le fichier JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

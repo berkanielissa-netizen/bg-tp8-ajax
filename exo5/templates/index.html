@@ -1,0 +1,71 @@
+<!-- Exo 5 : page unique de la Single Page App "Gestion Persons" -->
+
+<!-- Déclaration HTML5 (voir slides 126 à 129, cours HTML) -->
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <!-- Titre de l'onglet (voir slide 130, cours HTML) -->
+    <title>Gestion Persons</title>
+
+    <!-- Liaison avec la feuille de style externe (méthode 3 : fichier .css avec l'élément link
+         dans le head, voir slide 21, cours CSS). url_for est généré par Flask (voir slide 128, cours Flask) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div id="container">
+
+        <!-- ===== Formulaire d'AJOUT =====
+             Ce n'est plus un élément <form> : l'élément form (qui recharge la page à l'envoi,
+             voir slides 90 à 95, cours HTTP) est remplacé par de simples champs + un <button>
+             dont le onclick lance une requête AJAX (voir slides 32 à 36, cours AJAX).
+             <div> = conteneur (voir slides 122 et 123, cours HTML) -->
+        <div id="form_container">
+            <div class="form_group">
+                <label class="form_label">Nom:</label>
+                <input type="text" id="form_nom" class="form_field" name="valNom"/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Prenom:</label>
+                <input type="text" id="form_prenom" class="form_field" name="valPrenom"/>
+            </div>
+            <div class="form_group">
+                <label class="form_label">Points:</label>
+                <input type="number" id="form_points" class="form_field" name="valPoints"/>
+            </div>
+            <!-- Au clic : doNewData() envoie un POST /api/persons en AJAX (voir script.js) -->
+            <button class="btn-add" onclick="doNewData()">Ajouter</button>
+            <!-- Au clic : actualiser() recharge les données depuis le serveur (GET /api/persons) -->
+            <button class="btn-actualiser" onclick="actualiser()">Actualiser</button>
+        </div>
+
+        <!-- ===== Tableau des personnes =====
+             Le corps du tableau est VIDE : les lignes sont créées par JavaScript
+             à partir des données JSON reçues du serveur (voir slides 65 et 80, cours AJAX).
+             Balises table / tr / th (voir slides 112 à 117, cours HTML) -->
+        <table border=1>
+            <tr>
+                <!-- Les classes servent à la mise en forme (voir style.css) -->
+                <th class="col_number">N°</th>
+                <th class="col_text">Nom</th>
+                <th class="col_text">Prénom</th>
+                <th class="col_number">Points</th>
+                <th class="col_chkbox">Select</th>
+            </tr>
+        </table>
+
+        <!-- ===== Résumé : nombre de lignes et total des points =====
+             Mis à jour par update_summary() (voir script.js).
+             p = paragraphe (voir slides 59 à 62, cours HTML) -->
+        <div id="resume">
+            <p id="p2">0 ligne(s)</p>
+            <p id="p3">Totale point(s)= 0</p>
+        </div>
+    </div>
+
+    <!-- Liaison avec le fichier JavaScript externe, à la fin du body : la page est déjà
+         construite quand le script s'exécute (voir slides 23 et 24, cours JavaScript) -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
